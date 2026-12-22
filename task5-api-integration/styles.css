@@ -1,0 +1,12 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #f4f0fa; color: #24173a; }
+header { background: #8e5aa8; color: #fff; text-align: center; padding: 2rem 1rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; }
+#search { width: 100%; padding: .8rem 1.2rem; border: 2px solid #d6c8e6; border-radius: 99px; font-size: 1rem; }
+#status { margin: 1rem 0; font-weight: bold; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+.card { background: #fff; padding: 1.3rem; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.card h3 { text-transform: capitalize; color: #8e5aa8; margin-bottom: .6rem; font-size: 1.1rem; }
+.card p { line-height: 1.5; color: #555; }
+.card small { display: block; margin-top: .8rem; color: #f26aa8; font-weight: bold; }
+.error { color: #b4232f; }

@@ -1,0 +1,9 @@
+/* Customising Bootstrap to match our own colours */
+:root { --brand: #8e5aa8; --brand-2: #f26aa8; }
+.bg-brand { background-color: var(--brand); }
+.hero { background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+.btn-brand { background-color: var(--brand-2); border-color: var(--brand-2); color: #fff; font-weight: 600; }
+.btn-brand:hover { background-color: var(--brand); border-color: var(--brand); color: #fff; }
+.progress-bar { background-color: var(--brand-2); }
+.card { border: 0; border-radius: 16px; transition: transform .25s; }
+.card:hover { transform: translateY(-6px); }

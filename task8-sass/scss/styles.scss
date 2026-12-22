@@ -1,0 +1,62 @@
+// Task 8: Sass (SCSS) - variables, nesting, mixins, functions
+@use 'sass:color';
+
+// 1. Variables for colours, fonts and sizes
+$primary: #8e5aa8;
+$secondary: #f26aa8;
+$accent: #14b5c0;
+$dark: #24173a;
+$light: #fff7fb;
+$font-main: Arial, sans-serif;
+$radius: 14px;
+$space: 1rem;
+
+// 2. Mixins (reusable blocks of CSS)
+@mixin flex-center { display: flex; align-items: center; justify-content: center; }
+@mixin card-style { background: #fff; padding: $space * 1.5; border-radius: $radius; box-shadow: 0 4px 14px color.change($dark, $alpha: .1); }
+@mixin respond($width) { @media (max-width: $width) { @content; } }
+
+// 3. A function
+@function rem($px) { @return $px * 0.0625rem; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: $font-main; background: $light; color: $dark; line-height: 1.6; }
+
+// 4. Nesting
+header {
+  background: $primary; color: #fff; padding: $space 2rem;
+  @include flex-center; justify-content: space-between;
+  nav {
+    a {
+      color: #fff; margin-left: $space; text-decoration: none; font-weight: bold;
+      &:hover { color: $accent; }
+    }
+  }
+  @include respond(600px) { flex-direction: column; gap: .6rem; }
+}
+
+.hero {
+  text-align: center; padding: 3rem $space;
+  img { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; border: 5px solid $secondary; }
+  h1 { font-size: rem(42); margin: $space 0 .5rem; color: $primary; @include respond(600px) { font-size: rem(28); } }
+}
+
+.cards {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: $space * 1.5;
+  max-width: 1000px; margin: 0 auto; padding: 2rem $space;
+  .card {
+    @include card-style;
+    h3 { color: $secondary; margin-bottom: .5rem; }
+    &:hover { transform: translateY(-5px); transition: transform .25s; }
+  }
+  @include respond(900px) { grid-template-columns: repeat(2, 1fr); }
+  @include respond(600px) { grid-template-columns: 1fr; }
+}
+
+.btn {
+  display: inline-block; padding: .8rem 1.6rem; border-radius: 99px; background: $secondary; color: #fff; font-weight: bold; text-decoration: none;
+  &:hover { background: color.adjust($secondary, $lightness: -10%); }
+}
+
+footer { text-align: center; padding: $space * 1.5; background: $dark; color: #fff; }

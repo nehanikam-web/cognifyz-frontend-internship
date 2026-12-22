@@ -1,0 +1,9 @@
+{
+  "name": "task8-sass",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "sass scss/styles.scss css/styles.css",
+    "watch": "sass --watch scss/styles.scss css/styles.css"
+  },
+  "devDependencies": { "sass": "^1.77.0" }
+}

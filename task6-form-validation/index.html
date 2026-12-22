@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Validation | Cognifyz Internship</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Create Your Account</h1>
+    <p class="sub">Fill the form. Errors show instantly.</p>
+    <form id="signup" novalidate>
+      <div class="field"><label for="name">Full name</label><input id="name" type="text" autocomplete="name" placeholder="Your full name"><span class="msg"></span></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><span class="msg"></span></div>
+      <div class="field"><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="numeric" placeholder="10 digit number"><span class="msg"></span></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password" placeholder="At least 8 characters, with a number"><span class="msg"></span></div>
+      <div class="field"><label for="confirm">Confirm password</label><input id="confirm" type="password" autocomplete="new-password" placeholder="Type the password again"><span class="msg"></span></div>
+      <div class="field"><label for="message">Message (optional)</label><textarea id="message" rows="3" maxlength="200"></textarea></div>
+      <button type="submit">Submit</button>
+      <p id="success" role="status" hidden>Form submitted successfully!</p>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
